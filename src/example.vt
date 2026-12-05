@@ -1,0 +1,10 @@
+import main;
+
+auto xs = [5.0, 1.0, 4.0, 2.0, 8.0];
+
+print(main.sort(xs));
+print(main.sort_desc(xs));
+print(main.is_sorted(main.sort(xs)));
+print(main.binary_search(main.sort(xs), 4.0));
+print(main.quick_sort(xs));
+print(main.counting_sort(xs));

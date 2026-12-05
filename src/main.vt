@@ -1,0 +1,223 @@
+import math;
+
+def is_sorted(xs) {
+    long n = len(xs);
+    long i = 1;
+    while (i < n) {
+        if (xs[int(i)] < xs[int(i - 1)]) { return false; }
+        i = i + 1;
+    }
+    return true;
+}
+
+def reverse(xs) {
+    list out = [];
+    long i = int(len(xs)) - 1;
+    while (i >= 0) {
+        out.append(xs[int(i)]);
+        i = i - 1;
+    }
+    return out;
+}
+
+def bubble(xs) {
+    list out = [];
+    for (x in xs) { out.append(x); }
+    long n = len(out);
+    long i = 0;
+    while (i < n) {
+        long j = 0;
+        while (j < n - 1 - i) {
+            if (out[int(j)] > out[int(j + 1)]) {
+                double t = out[int(j)];
+                out[int(j)] = out[int(j + 1)];
+                out[int(j + 1)] = t;
+            }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return out;
+}
+
+def insertion(xs) {
+    list out = [];
+    for (x in xs) { out.append(x); }
+    long n = len(out);
+    long i = 1;
+    while (i < n) {
+        double key = out[int(i)];
+        long j = i - 1;
+        while (j >= 0 && out[int(j)] > key) {
+            out[int(j + 1)] = out[int(j)];
+            j = j - 1;
+        }
+        out[int(j + 1)] = key;
+        i = i + 1;
+    }
+    return out;
+}
+
+def selection(xs) {
+    list out = [];
+    for (x in xs) { out.append(x); }
+    long n = len(out);
+    long i = 0;
+    while (i < n) {
+        long m = i;
+        long j = i + 1;
+        while (j < n) {
+            if (out[int(j)] < out[int(m)]) { m = j; }
+            j = j + 1;
+        }
+        if (m != i) {
+            double t = out[int(i)];
+            out[int(i)] = out[int(m)];
+            out[int(m)] = t;
+        }
+        i = i + 1;
+    }
+    return out;
+}
+
+def merge_two(a, b) {
+    list out = [];
+    long i = 0;
+    long j = 0;
+    long na = len(a);
+    long nb = len(b);
+    while (i < na && j < nb) {
+        if (a[int(i)] <= b[int(j)]) {
+            out.append(a[int(i)]);
+            i = i + 1;
+        } else {
+            out.append(b[int(j)]);
+            j = j + 1;
+        }
+    }
+    while (i < na) {
+        out.append(a[int(i)]);
+        i = i + 1;
+    }
+    while (j < nb) {
+        out.append(b[int(j)]);
+        j = j + 1;
+    }
+    return out;
+}
+
+def merge_sort(xs) {
+    long n = len(xs);
+    if (n <= 1) {
+        list out = [];
+        for (x in xs) { out.append(x); }
+        return out;
+    }
+    list left = [];
+    list right = [];
+    long mid = n // 2;
+    long i = 0;
+    while (i < mid) {
+        left.append(xs[int(i)]);
+        i = i + 1;
+    }
+    while (i < n) {
+        right.append(xs[int(i)]);
+        i = i + 1;
+    }
+    return merge_two(merge_sort(left), merge_sort(right));
+}
+
+def quick_sort(xs) {
+    long n = len(xs);
+    if (n <= 1) {
+        list out = [];
+        for (x in xs) { out.append(x); }
+        return out;
+    }
+    double pivot = xs[int(n // 2)];
+    list lo = [];
+    list eq = [];
+    list hi = [];
+    for (x in xs) {
+        if (x < pivot) {
+            lo.append(x);
+        } else if (x > pivot) {
+            hi.append(x);
+        } else {
+            eq.append(x);
+        }
+    }
+    list out = [];
+    for (x in quick_sort(lo)) { out.append(x); }
+    for (x in eq) { out.append(x); }
+    for (x in quick_sort(hi)) { out.append(x); }
+    return out;
+}
+
+def counting_sort(xs) {
+    long n = len(xs);
+    if (n == 0) { return []; }
+    long lo = long(xs[0]);
+    long hi = long(xs[0]);
+    for (x in xs) {
+        long v = long(x);
+        if (v < lo) { lo = v; }
+        if (v > hi) { hi = v; }
+    }
+    long size = hi - lo + 1;
+    list count = [];
+    long i = 0;
+    while (i < size) {
+        count.append(0);
+        i = i + 1;
+    }
+    for (x in xs) {
+        long v = long(x);
+        count[int(v - lo)] = count[int(v - lo)] + 1;
+    }
+    list out = [];
+    i = 0;
+    while (i < size) {
+        long c = count[int(i)];
+        while (c > 0) {
+            out.append(double(lo + i));
+            c = c - 1;
+        }
+        i = i + 1;
+    }
+    return out;
+}
+
+def sort(xs) {
+    return merge_sort(xs);
+}
+
+def sort_desc(xs) {
+    return reverse(merge_sort(xs));
+}
+
+def linear_search(xs, target) {
+    long i = 0;
+    long n = len(xs);
+    while (i < n) {
+        if (xs[int(i)] == target) { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+def binary_search(xs, target) {
+    long lo = 0;
+    long hi = int(len(xs));
+    while (lo < hi) {
+        long mid = (lo + hi) // 2;
+        if (xs[int(mid)] == target) { return mid; }
+        if (xs[int(mid)] < target) {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    return -1;
+}
